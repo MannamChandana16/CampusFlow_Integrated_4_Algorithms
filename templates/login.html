@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-visual">
+    <img src="{{ url_for('static', filename='images/campus-hero.png') }}" alt="Students at a modern campus">
+    <div class="visual-copy"><span class="eyebrow">YOUR CAMPUS, CONNECTED</span><h1>Every student story, <em>all in one place.</em></h1><p>A smarter way to manage student records, permissions and secure updates.</p></div>
+  </div>
+  <div class="login-card">
+    <div class="login-icon">✦</div>
+    <span class="eyebrow">WELCOME BACK</span>
+    <h2>Sign in to CampusFlow</h2>
+    <p class="muted">Enter your account details to continue.</p>
+    <form method="post">
+      <label>Username</label><input name="username" required placeholder="Enter your username" autocomplete="username">
+      <label>Password</label><input name="password" type="password" required placeholder="Enter your password" autocomplete="current-password">
+      <button type="submit">Sign in <span>→</span></button>
+    </form>
+    <div class="demo"><strong>Demo access</strong><p><b>Admin</b> · admin / admin123</p><p><b>Staff</b> · staff / staff123</p><p><b>Student</b> · student / student123</p></div>
+    <p class="secure-note">⌑ &nbsp; Role-based access · Protected student records</p>
+  </div>
+</section>
+{% endblock %}

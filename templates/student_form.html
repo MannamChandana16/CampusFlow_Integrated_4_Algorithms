@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-layout"><div class="form-side"><span class="eyebrow">STUDENT DIRECTORY</span><h1>{{ action }} a student record</h1><p>Keep student information accurate and up to date in one secure workspace.</p><div class="form-illustration"><img src="{{ url_for('static', filename='images/campus-hero.png') }}" alt="Campus and students illustration"></div><div class="form-tip"><b>Secure update</b><span>When editing, an exclusive 2PL record lock protects the update transaction.</span></div></div>
+<section class="form-card"><div class="form-card-head"><span class="form-icon">✎</span><div><h2>{{ action }} details</h2><p class="muted">Fields marked with * are required.</p></div></div>
+{% if action == "Update" %}<div class="lock-note">⌑ &nbsp; This record is protected by an exclusive 2PL lock while the update runs.</div>{% endif %}
+<form method="post">
+{% if action == "Add" %}<label>Roll number *</label><input name="roll_no" required placeholder="e.g. CSE001">{% else %}<label>Roll number</label><input value="{{ student.roll_no }}" disabled>{% endif %}
+<label>Student name *</label><input name="name" required value="{{ student.name if student else '' }}" placeholder="Enter full name">
+<label>Department *</label><input name="department" required value="{{ student.department if student else 'CSE' }}">
+<label>Year *</label><input name="year" required value="{{ student.year if student else '' }}" placeholder="M.Tech 1st Year">
+<label>Email *</label><input type="email" name="email" required value="{{ student.email if student else '' }}" placeholder="student@example.com">
+<label>Marks *</label><input type="number" name="marks" min="0" max="100" required value="{{ student.marks if student else 0 }}">
+<div class="form-actions"><button type="submit">{{ action }} record <span>→</span></button><a class="button secondary" href="{{ url_for('dashboard') }}">Cancel</a></div>
+</form></section></section>
+{% endblock %}

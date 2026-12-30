@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-intro"><span class="eyebrow">SECURITY / ROLE PERMISSIONS</span><h1>Access Matrix Model</h1><p class="muted">A clear view of which operations each user role can perform.</p></section>
+<section class="panel matrix-panel"><div class="section-heading"><div><h2>Role permission matrix</h2><p class="muted">Rows represent roles; columns represent student-record operations.</p></div><span class="record-count">Access control</span></div>
+<table><thead><tr><th>SUBJECT / ROLE</th><th>VIEW</th><th>ADD</th><th>UPDATE</th><th>DELETE</th></tr></thead><tbody>
+{% for role, rights in matrix.items() %}<tr><th><span class="role-avatar">{{ role[:1]|upper }}</span>{{ role|title }}</th>{% for op in ['view','add','update','delete'] %}<td><span class="{{ 'allowed' if rights[op] else 'denied' }}"><i>{{ '✓' if rights[op] else '×' }}</i>{{ 'Allowed' if rights[op] else 'Denied' }}</span></td>{% endfor %}</tr>{% endfor %}
+</tbody></table></section>
+<section class="panel explanation-panel"><span class="eyebrow">HOW IT WORKS</span><h2>Permission check flow</h2><ol><li>Identify the logged-in user's role.</li><li>Check the role's permission in the access matrix.</li><li>If permission is true, allow the requested operation.</li><li>Otherwise, deny access and display an error message.</li></ol></section>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">
+    <span class="brand-mark">S</span><span><strong>Campus<span class="brand-accent">Flow</span></strong><small>STUDENT INFORMATION SYSTEM</small></span>
+  </a>
+  {% if session.get('user_id') %}
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Overview</a>
+    <a href="{{ url_for('access_matrix') }}">Access Matrix</a>
+    <span class="user-chip"><span class="user-dot"></span>{{ session.username }} · {{ session.role|title }}</span>
+    <a class="logout-link" href="{{ url_for('logout') }}">Sign out</a>
+  </nav>
+  {% endif %}
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><span class="footer-mark">S</span> CampusFlow <span>·</span> Access Matrix · 2PL · Hierarchical Deadlock Detection · Load Balancing <span>·</span> Distributed OS Case Study</footer>
+</body>
+</html>
